@@ -82,19 +82,19 @@ footer.band{background:var(--ink);color:#c9d6e6;font-size:15px;padding-block:24p
 <section class="price band" id="prices"><div class="in">
 <div><h2>Simple prices</h2><dl>
 <div><dt>Restringing<span>Per racket, labour</span></dt><dd>£25</dd></div>
-<div><dt>Tennis strings<span>Yonex PolyTour Pro, per racket, or use your own for nothing extra</span></dt><dd>£6</dd></div>
+<div><dt>Tennis strings<span>Yonex PolyTour Pro, per racket, or use your own for nothing extra</span></dt><dd>£10</dd></div>
 <div><dt>New overgrip<span>The thin wrap on top, fitted</span></dt><dd>£5</dd></div>
 <div><dt>New undergrip<span>The main grip underneath, fitted</span></dt><dd>£5</dd></div>
 <div><dt>Collection and delivery, nearby<span>Finchley, Whetstone, Totteridge and Friern Barnet</span></dt><dd>£5</dd></div>
 <div><dt>Collection and delivery, further out<span>The rest of North London we cover</span></dt><dd>£10</dd></div></dl></div>
 <div class="calc"><div class="qty"><h3 id="ql">How many rackets?</h3><div><button id="less" aria-label="One fewer">−</button><output id="n" aria-labelledby="ql">1</output><button id="more" aria-label="One more">+</button></div></div>
-<label for="s"><input type="checkbox" id="s" checked>Include tennis strings, £6 a racket</label><label for="g"><input type="checkbox" id="g">New overgrip, £5 a racket</label><label for="u"><input type="checkbox" id="u">New undergrip, £5 a racket</label>
+<label for="s"><input type="checkbox" id="s" checked>Include tennis strings, £10 a racket</label><label for="g"><input type="checkbox" id="g">New overgrip, £5 a racket</label><label for="u"><input type="checkbox" id="u">New undergrip, £5 a racket</label>
 <div class="fld"><label for="d">Where should we collect from?</label><select id="d">
 <optgroup label="Nearby, £5"><option value="5">Finchley</option><option value="5">Friern Barnet</option><option value="5">Totteridge</option><option value="5">Whetstone</option></optgroup>
 <optgroup label="Further out, £10"><option value="10">Arkley</option><option value="10">Barnet</option><option value="10">Hadley Wood</option><option value="10">Hampstead</option><option value="10">Highgate</option><option value="10">Mill Hill</option><option value="10">Muswell Hill</option><option value="10">Somewhere else</option></optgroup>
 <option value="0">No collection, I will bring it to you</option></select></div>
 <ul class="sum" id="sum"></ul>
-<div class="tot"><span>Your price</span><output id="t">£36</output></div><p id="each" style="font-size:15px">£35 a racket, all in</p>
+<div class="tot"><span>Your price</span><output id="t">£40</output></div><p id="each" style="font-size:15px">Add another racket and the collection cost is shared</p>
 <a class="btn" id="book" href="https://wa.me/447866677419">Send this on WhatsApp</a></div>
 </div></section>
 
@@ -126,9 +126,9 @@ footer.band{background:var(--ink);color:#c9d6e6;font-size:15px;padding-block:24p
 <a class="wa" href="https://wa.me/447866677419?text=Hi%2C%20I%27d%20like%20a%20racket%20restrung." aria-label="Message us on WhatsApp"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3a11 11 0 0 0-9.500 16.500L3 25l5.700-1.500A11 11 0 1 0 14 3z" fill="#10253f"/><path d="M9 12h10M9 16h6.500" stroke="#d9f04a" stroke-width="2.200" stroke-linecap="round"/></svg>WhatsApp</a>
 <script>{
 const $=i=>document.getElementById(i);let n=1;
-const draw=()=>{const s=$('s').checked,g=$('g').checked,u=$('u').checked,o=$('d').selectedOptions[0],d=+o.value,area=o.text,t=n*(25+(s?6:0)+(g?5:0)+(u?5:0))+d,e=t/n,rk=n+(n>1?' rackets':' racket');
+const draw=()=>{const s=$('s').checked,g=$('g').checked,u=$('u').checked,o=$('d').selectedOptions[0],d=+o.value,area=o.text,t=n*(25+(s?10:0)+(g?5:0)+(u?5:0))+d,e=t/n,rk=n+(n>1?' rackets':' racket');
 $('n').textContent=n;$('t').textContent='£'+t;$('each').textContent=n>1?'That is £'+(Number.isInteger(e)?e:e.toFixed(2))+' a racket, all in':'Add another racket and the collection cost is shared';
-const rows=[['Stringing, '+rk,n*25]];if(s)rows.push(['Strings, '+rk,n*6]);if(g)rows.push([n>1?'Overgrips, '+rk:'Overgrip, '+rk,n*5]);if(u)rows.push([n>1?'Undergrips, '+rk:'Undergrip, '+rk,n*5]);if(d)rows.push(['Collection and delivery',d]);
+const rows=[['Stringing, '+rk,n*25]];if(s)rows.push(['Strings, '+rk,n*10]);if(g)rows.push([n>1?'Overgrips, '+rk:'Overgrip, '+rk,n*5]);if(u)rows.push([n>1?'Undergrips, '+rk:'Undergrip, '+rk,n*5]);if(d)rows.push(['Collection and delivery',d]);
 $('sum').replaceChildren(...rows.map(([a,b])=>{const l=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent='£'+b;l.append(x,y);return l}));
 const where=!d?', and I will bring '+(n>1?'them':'it')+' to you':area=='Somewhere else'?', collected and delivered. My postcode is: ':', collected from and delivered to '+area;
 $('book').href='https://wa.me/447866677419?text='+encodeURIComponent(`Hi, I'd like ${rk} restrung${s?' with strings included':' using my own strings'}${g||u?', plus new '+[g&&'overgrip',u&&'undergrip'].filter(Boolean).map(x=>x+(n>1?'s':'')).join(' and '):''}${where}${d&&area=='Somewhere else'?'':'.'} Your site says £${t}.`)};
